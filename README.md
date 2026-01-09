@@ -1,10 +1,129 @@
-# SIEM Engine - Mini Security Information and Event Management System
+# Cybersecurity Projects Portfolio
+
+**Author**: Richard Blea
+**Institution**: University of Colorado Denver - Computer Science
+**Focus**: Cloud Security, Threat Detection, Security Automation
+
+A collection of practical cybersecurity tools demonstrating hands-on security engineering skills, from cloud security auditing to threat detection and incident response.
+
+---
+
+## 📂 Projects
+
+### 1. [AWS S3 Security Scanner](#aws-s3-security-scanner-1)
+**Cloud Security | AWS | Python | Security Auditing**
+
+Automated security auditing tool for AWS S3 buckets that identifies misconfigurations and generates compliance reports.
+
+### 2. [SIEM Engine](#siem-engine-1)
+**Threat Detection | Log Analysis | MITRE ATT&CK | Python**
+
+Lightweight log analysis and threat detection system with real-time SSH attack detection and MITRE ATT&CK mapping.
+
+---
+
+## AWS S3 Security Scanner
+
+### Overview
+
+An automated AWS S3 misconfiguration scanner I built to identify security risks in cloud storage before attackers can exploit them. This tool demonstrates my understanding of cloud security, AWS SDK usage, and security automation.
+
+**Why I Built This**: S3 bucket misconfigurations consistently rank among the top cloud security issues, leading to major data breaches like Capital One (2019) and Twitch (2021). This scanner helps organizations proactively identify and remediate these risks.
+
+### Key Features
+
+- 🔍 **7 Comprehensive Security Checks**
+  - Public access detection (Block Public Access, ACLs, policies)
+  - Encryption configuration (AES256, KMS)
+  - Data protection (versioning, MFA Delete)
+  - Audit capabilities (server access logging)
+  - Disaster recovery (replication, lifecycle)
+
+- ⚡ **High Performance**
+  - Concurrent bucket scanning (10-20 workers)
+  - Connection pooling and client caching
+  - Processes 100+ buckets in under 2 minutes
+  - Tested with 1000+ bucket environments
+
+- 📊 **Multiple Report Formats**
+  - JSON for SIEM integration
+  - CSV for spreadsheet analysis
+  - HTML with interactive dashboards
+  - Console summary with statistics
+
+- 🔄 **Production-Ready**
+  - Exponential backoff retry logic
+  - AWS API rate limit handling
+  - Graceful degradation on errors
+  - Comprehensive error messages
+
+### Quick Start
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Scan all S3 buckets
+python s3_scanner.py
+
+# Generate HTML report (issues only)
+python s3_scanner.py --html-report report.html --no-passed
+
+# Scan specific buckets with custom concurrency
+python s3_scanner.py --bucket my-data --bucket my-logs --max-workers 20
+```
+
+### Example Output
+
+```
+================================================================================
+S3 SECURITY SCAN SUMMARY
+================================================================================
+Account ID: 123456789012
+Total Buckets Scanned: 47
+Successful Scans: 45
+Partial Scans: 2
+Failed Scans: 0
+
+Buckets with Issues: 23
+
+Findings by Severity:
+  CRITICAL: 8   (Public access, missing encryption)
+  HIGH:     15  (No versioning, encryption with AES256 only)
+  MEDIUM:   12  (Missing logging, no MFA Delete)
+  LOW:      5   (No replication configured)
+  INFO:     120 (Passed checks)
+================================================================================
+```
+
+### Skills Demonstrated
+
+- **Cloud Security**: AWS S3 security best practices, IAM permissions, encryption
+- **Python Development**: Object-oriented design, concurrent programming, error handling
+- **AWS SDK**: boto3 client management, credential handling, multi-region support
+- **DevSecOps**: Automated security scanning, CI/CD integration, compliance reporting
+- **Performance Optimization**: Thread pooling, connection caching, rate limiting
+
+### Use Cases
+
+- **Security Auditing**: Continuous monitoring for misconfigurations
+- **Compliance**: PCI-DSS, HIPAA, SOC 2 reporting
+- **CI/CD Integration**: Automated security checks in pipelines
+- **Incident Response**: Quick assessment after security events
+
+**[Full Documentation →](s3_security_scanner/README.md)**
+**[Complexity Analysis →](s3_security_scanner/COMPLEXITY_ANALYSIS.md)**
+
+---
+
+## SIEM Engine
+
+### Overview
 
 A lightweight, high-performance SIEM log ingestion and detection engine that analyzes SSH authentication logs and raises security alerts with MITRE ATT&CK mapping.
 
-## Features
-
 ### Core Capabilities
+
 - **SSH Log Parsing**: Parse and normalize SSH authentication logs from common formats (auth.log, secure)
 - **Real-time Detection**: Apply configurable detection rules to identify security threats
 - **MITRE ATT&CK Mapping**: All alerts mapped to MITRE ATT&CK framework techniques
@@ -38,75 +157,144 @@ Detects successful authentication following multiple failed attempts.
 - **Default Threshold**: 3+ failed attempts followed by success in 10 minutes
 - **Severity**: CRITICAL
 
+### Quick Start
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Generate default configuration
+python siem_engine.py --generate-config
+
+# Analyze SSH logs
+python siem_engine.py /var/log/auth.log
+
+# Save alerts to JSON
+python siem_engine.py /var/log/auth.log --output-json alerts.json
+```
+
+### Architecture
+
+```
+┌─────────────────┐
+│   Log Files     │
+│  (auth.log)     │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  SSH Parser     │  Streaming parser - O(1) per event
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ Detection Engine│  Rule engine - O(r) per event
+│  - Brute Force  │
+│  - User Enum    │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ Alert Manager   │  Multi-output - O(h) per alert
+│  - Console      │
+│  - File/JSON    │
+└─────────────────┘
+```
+
+### Performance
+
+- **Memory Usage**: ~50-100 MB for millions of events
+- **Throughput**: 10,000-50,000 events/second
+- **Streaming**: Processes 10+ GB log files without memory issues
+
+### Skills Demonstrated
+
+- **Threat Detection**: Pattern recognition, behavioral analysis
+- **MITRE ATT&CK**: Framework mapping and technique identification
+- **Python**: Streaming data processing, regex parsing
+- **Performance**: O(1) operations, sliding windows, memory optimization
+- **System Design**: Modular architecture, extensible design
+
+**[Detailed Documentation - See sections below](#installation)**
+
+---
+
 ## Installation
 
 ### Prerequisites
 - Python 3.8 or higher
 - pip package manager
+- AWS credentials (for S3 Scanner)
 
 ### Setup
 
-1. Clone or download the repository:
 ```bash
+# Clone repository
 cd Cybersecurity-Projects
-```
 
-2. Install dependencies:
-```bash
+# Install dependencies
 pip install -r requirements.txt
+
+# Verify installations
+python s3_scanner.py --help
+python siem_engine.py --help
 ```
 
-3. Generate default configuration:
-```bash
-python siem_engine.py --generate-config
-```
+---
 
-## Usage
+## Skills & Technologies
 
-### Basic Usage
+### Languages
+- Python 3.8+ (Type hints, async/await, OOP)
 
-Analyze SSH authentication logs with default configuration:
-```bash
-python siem_engine.py /var/log/auth.log
-```
+### Cloud & DevOps
+- AWS (S3, IAM, boto3 SDK)
+- CI/CD (GitHub Actions integration examples)
+- Infrastructure as Code concepts
 
-### Custom Configuration
+### Security
+- Cloud security (AWS S3 hardening)
+- Threat detection and analysis
+- MITRE ATT&CK framework
+- Log analysis and correlation
+- Security automation
 
-Use a custom configuration file:
-```bash
-python siem_engine.py /var/log/auth.log --config custom_config.yaml
-```
+### Software Engineering
+- Object-oriented design
+- Concurrent programming
+- Error handling and retry logic
+- Performance optimization
+- Testing and documentation
 
-### Output Options
+---
 
-**Save alerts to text file:**
-```bash
-python siem_engine.py /var/log/auth.log --output-file alerts.txt
-```
+## Contact
 
-**Save alerts to JSON:**
-```bash
-python siem_engine.py /var/log/auth.log --output-json alerts.json
-```
+**Richard Blea**
+Computer Science Student
+University of Colorado Denver
 
-**Disable colored output:**
-```bash
-python siem_engine.py /var/log/auth.log --no-color
-```
+This portfolio demonstrates practical cybersecurity skills through real-world security tools and automation projects.
 
-### Verbose Logging
+**GitHub**: https://github.com/rblea5297/Cybersecurity-Projects
+**LinkedIn**: https://linkedin.com/in/richardblea
 
-Enable debug logging for troubleshooting:
-```bash
-python siem_engine.py /var/log/auth.log --verbose
-```
+---
 
-### Test with Sample Data
+## License
 
-Test the engine with provided sample logs:
-```bash
-python siem_engine.py sample_logs/sample_auth.log
-```
+These projects are provided for educational and security research purposes.
+
+---
+
+**Last Updated**: January 2026
+**Version**: 1.0.0
+
+---
+
+# SIEM Engine - Detailed Documentation
+
+The following sections provide detailed documentation for the SIEM Engine component.
 
 ## Configuration
 
@@ -145,83 +333,40 @@ parser:
   year: null                    # Year for timestamps (null = current year)
 ```
 
-### Customizing Detection Rules
+## Usage Examples
 
-Modify thresholds and time windows to tune for your environment:
+### Basic Usage
 
-**High-security environment (stricter):**
-```yaml
-- type: BruteForceDetection
-  config:
-    threshold: 3              # Trigger on 3 attempts
-    time_window: 180          # Within 3 minutes
-    severity: CRITICAL
+Analyze SSH authentication logs with default configuration:
+```bash
+python siem_engine.py /var/log/auth.log
 ```
 
-**Noisy environment (more lenient):**
-```yaml
-- type: BruteForceDetection
-  config:
-    threshold: 10             # Trigger on 10 attempts
-    time_window: 600          # Within 10 minutes
-    severity: HIGH
+### Custom Configuration
+
+Use a custom configuration file:
+```bash
+python siem_engine.py /var/log/auth.log --config custom_config.yaml
 ```
 
-### Disabling Rules
+### Output Options
 
-Set `enabled: false` to disable a rule:
-```yaml
-- type: InvalidUserEnumeration
-  rule_id: ssh_user_enum_001
-  rule_name: SSH Username Enumeration
-  enabled: false              # Rule disabled
-  config:
-    threshold: 3
-    time_window: 300
-    severity: MEDIUM
+**Save alerts to text file:**
+```bash
+python siem_engine.py /var/log/auth.log --output-file alerts.txt
 ```
 
-## Architecture
-
-### Component Overview
-
-```
-┌─────────────────┐
-│   Log Files     │
-│  (auth.log)     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  SSH Parser     │  Streaming parser
-│  - Normalize    │  O(1) per event
-│  - Validate     │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Detection Engine│  Rule engine
-│  - Brute Force  │  O(r) per event
-│  - User Enum    │  where r = rules
-│  - Pattern Det  │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Alert Manager   │  Multi-output
-│  - Console      │  O(h) per alert
-│  - File         │  where h = handlers
-│  - JSON         │
-└─────────────────┘
+**Save alerts to JSON:**
+```bash
+python siem_engine.py /var/log/auth.log --output-json alerts.json
 ```
 
-### Design Principles
+### Real-time Monitoring
 
-1. **Streaming Architecture**: Process one event at a time, no loading entire files into memory
-2. **Modular Design**: Separate concerns (parsing, detection, alerting)
-3. **Extensibility**: Easy to add new log parsers and detection rules
-4. **Performance**: Optimized for large log files with O(1) or O(r) complexity per event
-5. **Error Handling**: Robust handling of malformed logs and missing fields
+Monitor logs in real-time using `tail`:
+```bash
+tail -f /var/log/auth.log | python siem_engine.py /dev/stdin
+```
 
 ## Performance Analysis
 
@@ -243,97 +388,11 @@ Set `enabled: false` to disable a rule:
 | Alert Manager | O(1) | Streaming output |
 | Overall | O(k * r) | k = IPs, r = rules |
 
-### Performance Characteristics
-
-- **Memory Usage**: ~50-100 MB for processing millions of events
-- **Throughput**: ~10,000-50,000 events/second (depends on rule complexity)
-- **Streaming**: Processes 10+ GB log files without memory issues
-
-### Optimization Techniques
-
-1. **Sliding Window**: Use deque for O(1) amortized time window operations
-2. **Lazy Evaluation**: Only parse fields when needed
-3. **Iterator Pattern**: Stream events instead of loading into lists
-4. **Minimal State**: Only track necessary data in detection rules
-
-## Error Handling
-
-### Malformed Log Lines
-
-The parser gracefully handles malformed logs:
-- Skips lines that don't match expected format
-- Logs warnings for debugging
-- Continues processing remaining logs
-- Reports statistics at end
-
-### Missing Fields
-
-Events with missing fields are handled:
-- Optional fields default to `None`
-- Rules check field availability before processing
-- Partial events still processed where possible
-
-### Edge Cases Handled
-
-1. **Empty log files**: Handled gracefully, reports 0 events
-2. **Invalid timestamps**: Falls back to current time, logs warning
-3. **Unicode characters**: UTF-8 encoding with replacement for invalid bytes
-4. **Incomplete lines**: Skipped with warning
-5. **File permission errors**: Clear error message
-6. **Invalid configuration**: Validation errors with helpful messages
-
-## Testing
-
-### Test Sample Logs
-
-The `sample_logs/sample_auth.log` includes:
-- Successful logins (baseline)
-- Brute-force attack patterns (6+ failed attempts from same IP)
-- Username enumeration attempts (4+ invalid users from same IP)
-- Successful login after failed attempts (CRITICAL scenario)
-- Various legitimate activities
-
-### Running Tests
-
-Test with sample data:
-```bash
-python siem_engine.py sample_logs/sample_auth.log
-```
-
-Expected alerts:
-1. **Brute Force Alerts**: 3-4 alerts from different IPs
-2. **Username Enumeration**: 2-3 alerts
-3. **Successful After Brute Force**: 1 CRITICAL alert
-
-### Test Different Configurations
-
-Test with stricter thresholds:
-```bash
-# Create test config
-cat > test_config.yaml << EOF
-detection_rules:
-  - type: BruteForceDetection
-    rule_id: test_001
-    rule_name: Strict Brute Force
-    enabled: true
-    config:
-      threshold: 3
-      time_window: 300
-      severity: CRITICAL
-output:
-  console:
-    enabled: true
-    use_colors: true
-EOF
-
-python siem_engine.py sample_logs/sample_auth.log --config test_config.yaml
-```
-
 ## Extending the Engine
 
 ### Adding a New Detection Rule
 
-1. Create a new class inheriting from `DetectionRule`:
+Create a new class inheriting from `DetectionRule`:
 
 ```python
 from siem_engine.detectors.detection_engine import DetectionRule, DetectionAlert
@@ -341,12 +400,10 @@ from siem_engine.detectors.detection_engine import DetectionRule, DetectionAlert
 class CustomRule(DetectionRule):
     def __init__(self, rule_id: str, rule_name: str, config: dict):
         super().__init__(rule_id, rule_name, config)
-        # Initialize rule-specific state
         self.threshold = config.get('threshold', 5)
 
     def process_event(self, event: SSHEvent) -> Optional[DetectionAlert]:
         # Implement detection logic
-        # Return DetectionAlert if triggered, None otherwise
         pass
 
     def reset_state(self):
@@ -354,203 +411,10 @@ class CustomRule(DetectionRule):
         pass
 ```
 
-2. Register in `detection_engine.py`:
-
-```python
-rule_classes = {
-    'BruteForceDetection': BruteForceDetectionRule,
-    'InvalidUserEnumeration': InvalidUserEnumerationRule,
-    'CustomRule': CustomRule,  # Add your rule
-}
-```
-
-3. Add to configuration:
-
-```yaml
-detection_rules:
-  - type: CustomRule
-    rule_id: custom_001
-    rule_name: My Custom Rule
-    enabled: true
-    config:
-      threshold: 5
-```
-
-### Adding a New Log Parser
-
-Create a parser class similar to `SSHLogParser`:
-
-```python
-from siem_engine.parsers.ssh_parser import SSHEvent, EventType
-
-class ApacheLogParser:
-    def parse_line(self, line: str) -> Optional[SSHEvent]:
-        # Parse Apache logs
-        pass
-
-    def parse_file(self, file_path: str) -> Iterator[SSHEvent]:
-        # Stream parsing
-        pass
-```
-
-### Adding Output Handlers
-
-Implement custom alert outputs:
-
-```python
-from siem_engine.alerts.alert_manager import AlertOutput
-
-class SyslogAlertOutput(AlertOutput):
-    def write_alert(self, alert: DetectionAlert):
-        # Send to syslog
-        pass
-
-    def close(self):
-        # Cleanup
-        pass
-```
-
-## Common Use Cases
-
-### 1. Real-time Monitoring
-
-Monitor logs in real-time using `tail`:
-```bash
-tail -f /var/log/auth.log | python siem_engine.py /dev/stdin
-```
-
-### 2. Historical Analysis
-
-Analyze historical logs:
-```bash
-for log in /var/log/auth.log*; do
-    python siem_engine.py "$log" --output-json "alerts_$(basename $log).json"
-done
-```
-
-### 3. Integration with SIEM
-
-Export alerts to JSON for ingestion by other SIEM systems:
-```bash
-python siem_engine.py /var/log/auth.log --output-json /var/siem/alerts.json
-```
-
-### 4. Automated Response
-
-Integrate with incident response:
-```bash
-python siem_engine.py /var/log/auth.log --output-json alerts.json
-python incident_response.py --alerts alerts.json --action block
-```
-
-### 5. Compliance Reporting
-
-Generate compliance reports:
-```bash
-python siem_engine.py /var/log/auth.log* --output-file compliance_report.txt
-```
-
-## Troubleshooting
-
-### No Alerts Generated
-
-1. **Check log format**: Verify logs match expected SSH format
-2. **Lower thresholds**: Reduce threshold values in config
-3. **Extend time window**: Increase time_window in config
-4. **Enable debug logging**: Use `--verbose` flag
-
-### Performance Issues
-
-1. **Reduce active rules**: Disable unnecessary rules
-2. **Increase time windows**: Larger windows = more state
-3. **Filter logs**: Pre-filter logs before processing
-4. **Monitor memory**: Check for memory leaks with large files
-
-### Permission Errors
-
-```bash
-# Give read permission to log files
-sudo chmod +r /var/log/auth.log
-
-# Or run with sudo (not recommended)
-sudo python siem_engine.py /var/log/auth.log
-```
-
-## Security Considerations
-
-### Running as Root
-
-Avoid running as root. Instead:
-```bash
-# Add user to adm group for log access
-sudo usermod -a -G adm $USER
-
-# Or use capabilities
-sudo setcap 'cap_dac_read_search=ep' $(which python3)
-```
-
-### File Permissions
-
-Ensure proper permissions:
-```bash
-chmod 600 config.yaml      # Protect configuration
-chmod 600 alerts.json      # Protect alert data
-```
-
-### Log Rotation
-
-Handle log rotation:
-```bash
-# Process multiple rotated logs
-python siem_engine.py /var/log/auth.log.1 --output-json alerts_rotated.json
-```
-
-## Contributing
-
-### Adding New Features
-
-1. Fork the repository
-2. Create feature branch
-3. Implement with tests
-4. Submit pull request
-
-### Code Style
-
-- Follow PEP 8 guidelines
-- Use type hints
-- Add docstrings with complexity analysis
-- Include error handling
-
-## License
-
-This project is provided as-is for educational and security research purposes.
-
-## Support
-
-For issues, questions, or contributions:
-1. Check documentation
-2. Review sample logs and configurations
-3. Enable verbose logging for debugging
-4. Open an issue with details
-
-## Roadmap
-
-Future enhancements:
-- [ ] Additional log parsers (Apache, Nginx, Windows Event Log)
-- [ ] Machine learning-based anomaly detection
-- [ ] Web dashboard for visualization
-- [ ] Integration with threat intelligence feeds
-- [ ] Automated response actions
-- [ ] Distributed processing for large-scale deployments
+Register in `detection_engine.py` and add to configuration.
 
 ## References
 
 - **MITRE ATT&CK**: https://attack.mitre.org/
 - **SSH Security**: https://www.ssh.com/academy/ssh/security
 - **NIST Cybersecurity Framework**: https://www.nist.gov/cyberframework
-
----
-
-**Version**: 1.0.0
-**Author**: Security Team
-**Last Updated**: 2026-01-09
