@@ -1,0 +1,52 @@
+Jan  9 08:15:23 webserver sshd[12345]: Accepted password for admin from 192.168.1.100 port 54321 ssh2
+Jan  9 08:16:45 webserver sshd[12346]: Failed password for root from 203.0.113.42 port 45678 ssh2
+Jan  9 08:16:50 webserver sshd[12347]: Failed password for root from 203.0.113.42 port 45679 ssh2
+Jan  9 08:16:55 webserver sshd[12348]: Failed password for root from 203.0.113.42 port 45680 ssh2
+Jan  9 08:17:00 webserver sshd[12349]: Failed password for root from 203.0.113.42 port 45681 ssh2
+Jan  9 08:17:05 webserver sshd[12350]: Failed password for root from 203.0.113.42 port 45682 ssh2
+Jan  9 08:17:10 webserver sshd[12351]: Failed password for root from 203.0.113.42 port 45683 ssh2
+Jan  9 08:18:30 webserver sshd[12352]: pam_unix(sshd:session): session opened for user admin
+Jan  9 08:20:15 webserver sshd[12353]: Invalid user hacker from 198.51.100.23 port 33445
+Jan  9 08:20:20 webserver sshd[12354]: Invalid user test from 198.51.100.23 port 33446
+Jan  9 08:20:25 webserver sshd[12355]: Invalid user guest from 198.51.100.23 port 33447
+Jan  9 08:20:30 webserver sshd[12356]: Invalid user administrator from 198.51.100.23 port 33448
+Jan  9 08:25:00 webserver sshd[12357]: Failed password for alice from 10.0.0.50 port 22334 ssh2
+Jan  9 08:25:05 webserver sshd[12358]: Failed password for alice from 10.0.0.50 port 22335 ssh2
+Jan  9 08:25:10 webserver sshd[12359]: Failed password for alice from 10.0.0.50 port 22336 ssh2
+Jan  9 08:25:15 webserver sshd[12360]: Failed password for alice from 10.0.0.50 port 22337 ssh2
+Jan  9 08:25:20 webserver sshd[12361]: Accepted password for alice from 10.0.0.50 port 22338 ssh2
+Jan  9 08:30:00 webserver sshd[12362]: Failed password for bob from 172.16.0.100 port 55123 ssh2
+Jan  9 08:30:02 webserver sshd[12363]: Failed password for bob from 172.16.0.100 port 55124 ssh2
+Jan  9 08:30:04 webserver sshd[12364]: Failed password for bob from 172.16.0.100 port 55125 ssh2
+Jan  9 08:32:00 webserver sshd[12365]: Accepted publickey for bob from 172.16.0.100 port 55126 ssh2
+Jan  9 08:35:10 webserver sshd[12366]: Connection closed by 192.168.1.200 port 44556
+Jan  9 08:40:00 webserver sshd[12367]: Failed password for root from 185.220.101.50 port 12345 ssh2
+Jan  9 08:40:05 webserver sshd[12368]: Failed password for root from 185.220.101.50 port 12346 ssh2
+Jan  9 08:40:10 webserver sshd[12369]: Failed password for admin from 185.220.101.50 port 12347 ssh2
+Jan  9 08:40:15 webserver sshd[12370]: Failed password for admin from 185.220.101.50 port 12348 ssh2
+Jan  9 08:40:20 webserver sshd[12371]: Failed password for user from 185.220.101.50 port 12349 ssh2
+Jan  9 08:40:25 webserver sshd[12372]: Failed password for guest from 185.220.101.50 port 12350 ssh2
+Jan  9 08:40:30 webserver sshd[12373]: Failed password for test from 185.220.101.50 port 12351 ssh2
+Jan  9 08:45:00 webserver sshd[12374]: pam_unix(sshd:session): session opened for user bob
+Jan  9 08:50:00 webserver sshd[12375]: Invalid user oracle from 203.0.113.99 port 54321
+Jan  9 08:50:05 webserver sshd[12376]: Invalid user mysql from 203.0.113.99 port 54322
+Jan  9 08:50:10 webserver sshd[12377]: Invalid user postgres from 203.0.113.99 port 54323
+Jan  9 08:50:15 webserver sshd[12378]: Invalid user jenkins from 203.0.113.99 port 54324
+Jan  9 08:55:00 webserver sshd[12379]: Failed password for charlie from 192.168.100.5 port 33221 ssh2
+Jan  9 08:55:05 webserver sshd[12380]: Accepted password for charlie from 192.168.100.5 port 33222 ssh2
+Jan  9 09:00:00 webserver sshd[12381]: pam_unix(sshd:session): session closed for user admin
+Jan  9 09:05:00 webserver sshd[12382]: Connection closed by authenticating user root 192.168.1.150 port 44444
+Jan  9 09:10:00 webserver sshd[12383]: Failed password for invalid user backup from 45.142.182.10 port 56789 ssh2
+Jan  9 09:10:05 webserver sshd[12384]: Failed password for invalid user nagios from 45.142.182.10 port 56790 ssh2
+Jan  9 09:10:10 webserver sshd[12385]: Failed password for invalid user zabbix from 45.142.182.10 port 56791 ssh2
+Jan  9 09:15:00 webserver sshd[12386]: Accepted publickey for admin from 192.168.1.100 port 54400 ssh2
+Jan  9 09:20:00 webserver sshd[12387]: Failed password for root from 104.200.131.20 port 11111 ssh2
+Jan  9 09:20:03 webserver sshd[12388]: Failed password for root from 104.200.131.20 port 11112 ssh2
+Jan  9 09:20:06 webserver sshd[12389]: Failed password for root from 104.200.131.20 port 11113 ssh2
+Jan  9 09:20:09 webserver sshd[12390]: Failed password for root from 104.200.131.20 port 11114 ssh2
+Jan  9 09:20:12 webserver sshd[12391]: Failed password for root from 104.200.131.20 port 11115 ssh2
+Jan  9 09:20:15 webserver sshd[12392]: Failed password for root from 104.200.131.20 port 11116 ssh2
+Jan  9 09:20:18 webserver sshd[12393]: Failed password for root from 104.200.131.20 port 11117 ssh2
+Jan  9 09:20:21 webserver sshd[12394]: Failed password for root from 104.200.131.20 port 11118 ssh2
+Jan  9 09:25:00 webserver sshd[12395]: pam_unix(sshd:session): session opened for user charlie
+Jan  9 09:30:00 webserver sshd[12396]: Accepted password for dave from 10.1.1.50 port 44332 ssh2

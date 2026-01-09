@@ -1,0 +1,5 @@
+# SIEM Engine Requirements
+# Python 3.8+ required
+
+# Core dependencies
+PyYAML>=6.0

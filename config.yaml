@@ -1,0 +1,63 @@
+# SIEM Engine Configuration
+# Configure detection rules, outputs, and logging
+
+# Detection Rules
+# Each rule defines the detection logic and thresholds
+detection_rules:
+  # SSH Brute Force Detection
+  - type: BruteForceDetection
+    rule_id: ssh_brute_force_001
+    rule_name: SSH Brute Force Detection
+    enabled: true
+    config:
+      threshold: 5              # Number of failed attempts to trigger
+      time_window: 300          # Time window in seconds (5 minutes)
+      severity: HIGH            # Alert severity: CRITICAL, HIGH, MEDIUM, LOW, INFO
+
+  # Username Enumeration Detection
+  - type: InvalidUserEnumeration
+    rule_id: ssh_user_enum_001
+    rule_name: SSH Username Enumeration
+    enabled: true
+    config:
+      threshold: 3              # Number of invalid user attempts to trigger
+      time_window: 300          # Time window in seconds
+      severity: MEDIUM
+
+  # Successful Login After Brute Force
+  - type: SuccessfulLoginAfterBruteForce
+    rule_id: ssh_success_after_brute_001
+    rule_name: Successful Login After Brute Force
+    enabled: true
+    config:
+      failed_threshold: 3       # Minimum failed attempts before success
+      time_window: 600          # Time window in seconds (10 minutes)
+      severity: CRITICAL
+
+# Output Configuration
+# Configure where alerts should be sent
+output:
+  # Console output with colored formatting
+  console:
+    enabled: true
+    use_colors: true
+
+  # Plain text file output
+  file:
+    enabled: false
+    path: alerts.txt
+
+  # JSON file output (one alert per line)
+  json:
+    enabled: false
+    path: alerts.json
+
+# Logging Configuration
+logging:
+  level: INFO                   # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null                    # Log file path (null for console only)
+
+# Parser Configuration
+parser:
+  year: null                    # Year for timestamp parsing (null = current year)
